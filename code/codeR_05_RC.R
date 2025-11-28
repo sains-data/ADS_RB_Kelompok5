@@ -1,9 +1,18 @@
-library(dplyr)
-library(readr)
-library(stringr)
-library(ggplot2)
+# List of required packages
+required_packages <- c("dplyr", "ggplot2", "stringr", "readr", "gplots")
 
-raw_df <- read_csv("ads-dataset.csv", show_col_types = FALSE)
+# Check which packages are not installed
+missing_packages <- required_packages[!(required_packages %in% installed.packages()[,"Package"])]
+
+# Install missing packages
+if(length(missing_packages) > 0) {
+  install.packages(missing_packages)
+}
+
+# Load all packages
+lapply(required_packages, library, character.only = TRUE)
+
+raw_df <- read_csv("data/ads-dataset.csv", show_col_types = FALSE)
 
 clean_hours <- function(text) {
   text_lower <- tolower(text)
